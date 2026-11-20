@@ -98,7 +98,7 @@ def main():
     settings = read_json(SETTINGS)
     region = settings.get('region', 'en')
     units = {name: command(['/usr/bin/systemctl', 'is-active', unit]) for name, unit in {
-        'shared': 'mtproxy-egress.service', 'adguard': settings.get('adguard_unit') or 'egg-cam-adguard.service',
+        'shared': 'mtproxy-egress.service', 'adguard': settings.get('adguard_unit') or 'adguardvpn.service',
         'vless': 'mtproxy-vless.service', 'mtg': 'mtg.service', 'timer': 'mtproxy-failover.timer',
     }.items()}
     units['result'] = command(['/usr/bin/systemctl', 'show', 'mtproxy-failover.service', '-p', 'Result', '--value'])

@@ -30,7 +30,7 @@ if [[ ! -e /etc/tg-vpn-failover/config.json ]]; then
   region=${TG_VPN_REGION:-en}
   [[ $region == en || $region == ru ]] || { echo "TG_VPN_REGION must be en or ru" >&2; exit 1; }
   printf '{\n  "adguard_unit": "%s",\n  "region": "%s"\n}\n' \
-    "${TG_VPN_ADGUARD_UNIT:-egg-cam-adguard.service}" "$region" > /etc/tg-vpn-failover/config.json
+    "${TG_VPN_ADGUARD_UNIT:-adguardvpn.service}" "$region" > /etc/tg-vpn-failover/config.json
   location=Frankfurt; [[ $region == ru ]] && location=Moscow
   printf 'ADGUARD_LOCATION=%s\n' "$location" > /etc/tg-vpn-failover/adguard.env
   chmod 0644 /etc/tg-vpn-failover/config.json /etc/tg-vpn-failover/adguard.env

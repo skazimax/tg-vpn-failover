@@ -42,7 +42,7 @@ mtg / Telegram bot / другой сервис
 {"region": "ru", "adguard_unit": "adguardvpn.service"}
 ```
 
-`adguard_unit` по умолчанию `egg-cam-adguard.service` (прежняя схема). Для новой
+`adguard_unit` по умолчанию `adguardvpn.service` (раньше было `egg-cam-adguard.service`, прежняя схема). Для новой
 установки в репозитории есть `systemd/adguardvpn.service`: пользователь
 `adguardvpn`, локация берётся из `/etc/tg-vpn-failover/adguard.env`.
 

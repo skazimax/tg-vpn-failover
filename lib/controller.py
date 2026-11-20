@@ -24,7 +24,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 import uuid
 
 PORTS = {"adguard": 1080, "vless": 1081, "shared": 1079}
-UNITS = {"adguard": "egg-cam-adguard.service", "vless": "mtproxy-vless.service", "shared": "mtproxy-egress.service"}
+UNITS = {"adguard": "adguardvpn.service", "vless": "mtproxy-vless.service", "shared": "mtproxy-egress.service"}
 CORE_URL = "https://core.telegram.org/getProxyConfig"
 API_URL = "https://api.telegram.org/bot0:invalid/getMe"
 SETTINGS = Path("/etc/tg-vpn-failover/config.json")
