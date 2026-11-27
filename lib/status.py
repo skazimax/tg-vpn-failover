@@ -57,8 +57,8 @@ def render(health, route, units, listening, now, verbose=False, mtproto=False, r
         vpn = f'✅ {vpn_name}: {label}'
     else:
         vpn = f'❌ {vpn_name}: {label}'
-    local_mtg = units.get('mtg') == 'active' and listening
-    mtg = '✅ MTProto' if local_mtg else '❌ MTProto'
+    local_proxy = units.get('proxy') == 'active' and listening
+    mtg = '✅ MTProto' if local_proxy else '❌ MTProto'
     if mtproto:
         return mtg
     lines = [vpn]
@@ -99,7 +99,7 @@ def main():
     region = settings.get('region', 'en')
     units = {name: command(['/usr/bin/systemctl', 'is-active', unit]) for name, unit in {
         'shared': 'mtproxy-egress.service', 'adguard': settings.get('adguard_unit') or 'adguardvpn.service',
-        'vless': 'mtproxy-vless.service', 'mtg': 'mtg.service', 'timer': 'mtproxy-failover.timer',
+        'vless': 'mtproxy-vless.service', 'proxy': 'telemt.service', 'timer': 'mtproxy-failover.timer',
     }.items()}
     units['result'] = command(['/usr/bin/systemctl', 'show', 'mtproxy-failover.service', '-p', 'Result', '--value'])
     ports = command(['/usr/bin/ss', '-H', '-lnt'])

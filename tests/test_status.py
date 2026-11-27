@@ -7,7 +7,7 @@ status=importlib.util.module_from_spec(spec);spec.loader.exec_module(status)
 class StatusTest(unittest.TestCase):
     def setUp(self):
         self.health={'checked_at':1000,'active':'adguard','paths':{n:{'checks':{'core':True,'api':True},'ok':True,'checked_at':1000} for n in ['shared','adguard','vless']}}
-        self.units={n:'active' for n in ['shared','adguard','vless','mtg','timer']};self.units['result']='success'
+        self.units={n:'active' for n in ['shared','adguard','vless','proxy','timer']};self.units['result']='success'
     def render(self,now=1010):
         return status.render(self.health,'adguard',self.units,True,now,True)
     def test_both_checks_required(self):
@@ -39,3 +39,5 @@ class StatusTest(unittest.TestCase):
     def test_mtproto_is_compact(self):
         text=status.render(self.health,'adguard',self.units,True,1010,mtproto=True)
         self.assertEqual(text, '✅ MTProto')
+        self.units['proxy']='inactive'
+        self.assertEqual(status.render(self.health,'adguard',self.units,True,1010,mtproto=True), '❌ MTProto')
